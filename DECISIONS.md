@@ -19,8 +19,13 @@ Settled choices for quo/tient. Record a new decision here before a thread relies
 10. **No accounts, database, auth library or payment SDK in Phase 1.** Practice state is client-side only. No login.
 11. **Content.** Guides as MDX. ESAT and interview questions as typed TS/JSON files tagged by module, difficulty, prompt, options, correctOption and explanation.
 
+## Thread 2 decisions (2026-12-17)
+
+12. **Starter bank size.** The bank has 10 questions per module, not the 27 in a full part. The timed run uses pro-rata time (for 10 questions, 15 minutes). A full 27-question paper per module needs about 17 more questions each. Pending: content work.
+13. **Feedback model.** Instant right/wrong feedback and a worked solution on every question. No scoring is stored.
+14. **Interview format.** Interview prompts are open questions with a framework and a plain-text model answer. They are not multiple choice.
+
 ## Open
 
 - **Repository.** No GitHub repository is attached to this project yet. Thread 1 is built in the working container, not pushed anywhere. The owner/repo must be given before it can be pushed.
-- **Interview question format.** Not decided. Thread 3 should settle it before writing questions.
 - **Guide content and sources.** Not decided. Needs Bartol's input before writing guides.

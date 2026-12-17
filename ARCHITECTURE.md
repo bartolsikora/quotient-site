@@ -25,14 +25,32 @@ components/
   wordmark.tsx      quo/tient wordmark (lavender slash)
   math.tsx          Server-side KaTeX component
   ui/button.tsx     Pill button (primary only)
+  quiz/quiz-card.tsx          Client: one question, instant feedback, worked solution
+  quiz/esat-paper.tsx         Client: module filter, optional timer, running score
+  quiz/esat-question-of-the-day.tsx  Server: date-based question of the day
+content/questions/
+  types.ts          Question and InterviewPrompt types
+  maths1.ts, maths2.ts, physics.ts   ESAT starter bank (10 each)
+  interview.ts      Interview prompts with framework and model answer
+  index.ts          Exports esatQuestions and interviewPrompts
 lib/
   utils.ts          cn()
+  quiz.ts           Question of the day, paper pacing (pure functions)
+  render-question.tsx  Server only: $...$ to KaTeX, pre-rendered for client cards
 .env.example        Required environment variables
 ```
 
 ## Navigation
 
-The header follows the admissions journey: `/guides` (application guides), `/esat` (ESAT prep), `/interview` (interview practice), `/tutoring` (tutoring). Built: `/` (home), `/guides` and `/guides/[slug]` (guides), `/tutoring`. `/esat` and `/interview` are planned for the ESAT and interview thread and currently return 404.
+The header follows the admissions journey: `/guides` (application guides), `/esat` (ESAT prep), `/interview` (interview practice), `/tutoring` (tutoring). Built: `/` (home), `/guides` and `/guides/[slug]`, `/tutoring`, `/esat` and `/interview`.
+
+## ESAT and interview practice (Thread 2)
+
+- Question shape: `prompt`, `options`, `correctOption` (zero-based index) and `explanation`, which holds the worked solution.
+- Maths uses `$...$` (inline) and `$$...$$` (display). Strings are converted to HTML on the server (`renderQuestion`), then passed to client cards. KaTeX never ships to the browser.
+- Client state is in memory only, for one visit. Nothing is stored or sent.
+- Pacing: a full part is 27 questions in 40 minutes. The timer scales for smaller banks (`paperMinutes`).
+- Question of the day uses the UTC date and is rendered per request inside a Suspense boundary, because the `connection()` call requires it under Cache Components.
 
 ## Planned content structure (not yet built)
 
