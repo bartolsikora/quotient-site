@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Brand tokens from BRAND.md. Light mode only. */
+@theme inline {
+  --color-paper: #fdfdf8;
+  --color-ink: #1a1a1a;
+  --color-slate-ink: #5c6066;
+  --color-rule: #dadbd6;
+  --color-azure: #084887;
+  --color-azure-hover: #063a6e;
+  --color-lavender: #909cc2;
+
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keep long formulas inside the column on small screens. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}

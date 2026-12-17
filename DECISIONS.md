@@ -1,0 +1,26 @@
+# Decisions
+
+Settled choices for quo/tient. Record a new decision here before a thread relies on it. Each entry gives the date, the decision and the reason.
+
+## Settled (set by Bartol, 2026-12-17)
+
+1. **Name and visual direction.** The name is "quo/tient" and is final. The whole site follows BRAND.md: Off White paper, Steel Azure primary, Newsreader and Instrument Sans, no cards, gradients or stock imagery. Only the clean, distraction-free question layout is borrowed from Pearson VUE. Its heavy grey and blue colour scheme is not.
+2. **ESAT modules and pacing.** Launch with Mathematics 1, Mathematics 2 and Physics. Use the standard 27 questions in 40 minutes. Chemistry is not in Phase 1.
+3. **Tutoring inquiry routing.** No paid email provider in Phase 1. Form submissions are posted to a Google Apps Script web app (`GOOGLE_SHEETS_WEBHOOK_URL`) that appends a row to a Google Sheet. The script can optionally send a notification with `MailApp.sendEmail`. All leads sit in one free sheet for review. This replaces the Resend or Formspree option in TECH_STACK.md.
+4. **Founder bio.** Bartol is the featured founder. He holds a Bachelor's and a Master's in Engineering Science from St John's College, University of Oxford, specialising in Mechanical Engineering. He has 6 years of admissions exam tutoring experience, the last 2 full-time. Open slots are shown for vetted external tutors alongside him. The bio page is built in the tutoring thread, not Thread 1.
+5. **Analytics.** Vercel Web Analytics (`@vercel/analytics`), with no cookies and no configuration beyond the `<Analytics />` component in the root layout.
+
+## Carried from TECH_STACK.md
+
+6. **Framework.** Next.js App Router with TypeScript. Next 16 in use at scaffold time.
+7. **Styling.** Tailwind CSS v4 with brand tokens in `app/globals.css` (`@theme`). shadcn/ui conventions for components (`cva`, `cn` helper, `components/ui/`).
+8. **Maths rendering.** KaTeX, rendered on the server with `components/math.tsx`, so no client JavaScript is sent.
+9. **Hosting.** Vercel, connected to GitHub.
+10. **No accounts, database, auth library or payment SDK in Phase 1.** Practice state is client-side only. No login.
+11. **Content.** Guides as MDX. ESAT and interview questions as typed TS/JSON files tagged by module, difficulty, prompt, options, correctOption and explanation.
+
+## Open
+
+- **Repository.** No GitHub repository is attached to this project yet. Thread 1 is built in the working container, not pushed anywhere. The owner/repo must be given before it can be pushed.
+- **Interview question format.** Not decided. Thread 3 should settle it before writing questions.
+- **Guide content and sources.** Not decided. Needs Bartol's input before writing guides.
