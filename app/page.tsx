@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/button";
+import Link from "next/link";
 
 const steps = [
   {
@@ -47,14 +48,14 @@ export default function HomePage() {
         <ol className="mt-8 divide-y divide-rule border-y border-rule">
           {steps.map((step) => (
             <li key={step.href} className="py-6">
-              <a href={step.href} className="group block">
+              <Link href={step.href} className="group block">
                 <h3 className="font-serif text-[22px] leading-[1.3] text-azure group-hover:underline">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-[17px] leading-[1.6] text-slate-ink">
                   {step.body}
                 </p>
-              </a>
+              </Link>
             </li>
           ))}
         </ol>

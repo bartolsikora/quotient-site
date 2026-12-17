@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# quo/tient website
 
-## Getting Started
+Next.js App Router site for engineering admissions guides, ESAT practice, interview questions and tutoring. See [ARCHITECTURE.md](./ARCHITECTURE.md) and [DECISIONS.md](./DECISIONS.md).
 
-First, run the development server:
+## Running locally
 
 ```bash
+npm install
+cp .env.example .env.local   # then set GOOGLE_SHEETS_WEBHOOK_URL
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Checks: `npm run build`, `npx tsc --noEmit`, `npm run lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Writing guides
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Each guide is an MDX file in `content/guides/`, with frontmatter:
 
-## Learn More
+```mdx
+---
+title: Guide title
+summary: One sentence shown on the guides list.
+order: 1
+---
 
-To learn more about Next.js, take a look at the following resources:
+## A heading
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Text, lists, and maths with `<Math tex="\frac{a}{b}" />`.
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The file name becomes the URL: `content/guides/oxford-application.mdx` is served at `/guides/oxford-application`. Use lowercase letters, digits and hyphens only. Mark any unfinished guide clearly as a draft in its summary, or leave it out of the folder until it is ready.
 
-## Deploy on Vercel
+## Tutoring inquiries: Google Sheet setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The tutoring form posts to a Google Apps Script web app, which appends each inquiry as a row in a Google Sheet. No paid email service is needed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a Google Sheet. Name it, for example, "quo/tient tutoring inquiries".
+2. In the sheet, choose **Extensions → Apps Script**.
+3. Delete the default code and paste in the script below.
+4. Optional: set `NOTIFY_EMAIL` to your address to get an email for each inquiry. Leave it as `""` to turn email off.
+5. Click **Deploy → New deployment**. Choose type **Web app**, set **Execute as: Me** and **Who has access: Anyone**, then click **Deploy**.
+6. Authorise the script when Google asks. It needs access to this sheet and, if email is on, to send mail as you.
+7. Copy the **Web app URL**. Put it in `.env.local` (locally) and in the Vercel project's environment variables as `GOOGLE_SHEETS_WEBHOOK_URL`, then redeploy.
+
+Apps Script web apps can only be redeployed as a new version. After you change the script, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
+
+### Apps Script code
+
+```javascript
+// Receives tutoring inquiries from the quo/tient website and appends them to this sheet.
+const SHEET_NAME = 'Inquiries';
+// Set to your email address to receive a notification per inquiry, or leave "" to turn email off.
+const NOTIFY_EMAIL = '';
+
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Received', 'Name', 'Email', 'Target university and course', 'Area of help', 'Status']);
+    sheet.setFrozenRows(1);
+  }
+
+  sheet.appendRow([
+    new Date(data.submittedAt || new Date()),
+    data.name || '',
+    data.email || '',
+    data.target || '',
+    data.area || '',
+    'New',
+  ]);
+
+  if (NOTIFY_EMAIL) {
+    MailApp.sendEmail(
+      NOTIFY_EMAIL,
+      'New tutoring inquiry: ' + (data.name || 'unnamed'),
+      'Name: ' + data.name + '\n' +
+      'Email: ' + data.email + '\n' +
+      'Target: ' + data.target + '\n' +
+      'Area: ' + data.area + '\n\n' +
+      'Reply to ' + data.email + ' to arrange a time.'
+    );
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Lets you open the URL in a browser to confirm the deployment is live.
+function doGet() {
+  return ContentService.createTextOutput('quo/tient inquiry endpoint is live.');
+}
+```
+
+## Deploying
+
+Vercel, connected to this GitHub repository. Set `GOOGLE_SHEETS_WEBHOOK_URL` in the Vercel project settings for Production and Preview.
