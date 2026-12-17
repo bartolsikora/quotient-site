@@ -5,7 +5,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { getGuide } from "@/lib/guides";
 import { Math } from "@/components/math";
 
-// Guide pages render on demand until guides exist; the list of slugs is read at request time.
+// Guides are read at request time for now; unknown slugs are handled by proxy.ts.
 export const instant = false;
 
 type Props = { params: Promise<{ slug: string }> };
