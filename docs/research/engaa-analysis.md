@@ -72,6 +72,27 @@ A common pattern in the 2023 paper: several options are the same value written i
 - Check each answer by substitution or a second method before publication, and record the working for the answer key.
 - Keep at least a few items per paper that require Part B tools (integration, binomial expansion, GP sums to infinity).
 
-## 8. Answer key status
+## 8. Check against the answer keys
 
-The PDFs contain no answer key. I worked out answers from the question text as it appears in the PDF text layer. About 70 of the 160 questions came out with a value I checked. The rest depend on a diagram, a graph, or a garbled stem, and they are not verified here. Verifying those needs the page images, which I can render if needed. No answer in this document should be treated as an official answer.
+Bartol supplied answer keys for all four Section 1 papers. I compared them with my own working. I could compare 90 questions where I had a value, and 89 were decided.
+
+| Paper | Compared | Agree | Disagree | Notes |
+|---|---|---|---|---|
+| 2020 S1 | 9 | 9 | 0 | |
+| 2021 | 27 | 26 | 0 | Q8 unresolved: my value matches the key only if option D is (20/19)P, which I could not confirm |
+| 2022 practice | 25 | 23 | 2 | Q17 and Q32 (see below) |
+| 2023 S1 | 29 | 28 | 1 | Q29 (see below) |
+
+Agreement on the decided questions is 86 of 89, about 97%.
+
+Disagreements:
+
+- **2022 Q17 (probability of a right triangle).** My working gives 1/10, because only {3, 4, 5} is a Pythagorean triple among 1 to 5. The key gives option E (2/5). Most likely the key is wrong, or the option labels were misread. Check the page image.
+- **2022 Q32 (bucket efficiency).** My error. I included the bucket's mass in the useful load, giving 21.6%. The question says the energy to lift the bucket is wasted, so only the water counts: 15 kg, which gives 20.0%, matching the key (option C).
+- **2023 Q29 (value of p(r − q)).** Completing the square gives p = 2, q = −3/2, r = −1/2, so p(r − q) = 2. The key gives option F, which in my reading of the page text is 4√2 − 6. Either the stem or the option text was misread, or the key is wrong. Check the page image.
+
+Questions I did not work out are not counted. The agreement rate covers only the questions I checked, not all 160.
+
+## 9. Answer-key note
+
+The answer keys are Bartol's and were supplied for checking. They are not reproduced here.
