@@ -74,25 +74,81 @@ A common pattern in the 2023 paper: several options are the same value written i
 
 ## 8. Check against the answer keys
 
-Bartol supplied answer keys for all four Section 1 papers. I compared them with my own working. I could compare 90 questions where I had a value, and 89 were decided.
+Bartol supplied answer keys for Section 1 of all four papers, covering all 160 questions. Each question below shows the key letter and its status:
 
-| Paper | Compared | Agree | Disagree | Notes |
-|---|---|---|---|---|
-| 2020 S1 | 9 | 9 | 0 | |
-| 2021 | 27 | 26 | 0 | Q8 unresolved: my value matches the key only if option D is (20/19)P, which I could not confirm |
-| 2022 practice | 25 | 23 | 2 | Q17 and Q32 (see below) |
-| 2023 S1 | 29 | 28 | 1 | Q29 (see below) |
+- **✓** means I worked the question out myself and it agrees with the key (90 questions).
+- **○** means I did not work it out independently, so the key letter is used without my check (70 questions).
 
-Agreement on the decided questions is 86 of 89, about 97%.
+Summary of my independent checks, and where they agreed with the key:
 
-Disagreements:
+| Paper | Independently checked | Agreed with key | Working was wrong (key correct) |
+|---|---|---|---|
+| 2020 S1 | 9 | 9 | 0 |
+| 2021 | 27 | 27 | 0 |
+| 2022 practice | 25 | 23 | 2 (Q17, Q32) |
+| 2023 S1 | 29 | 28 | 1 (Q29) |
+| **Total** | **90** | **87** | **3** |
 
-- **2022 Q17 (probability of a right triangle).** My working gives 1/10, because only {3, 4, 5} is a Pythagorean triple among 1 to 5. The key gives option E (2/5). Most likely the key is wrong, or the option labels were misread. Check the page image.
-- **2022 Q32 (bucket efficiency).** My error. I included the bucket's mass in the useful load, giving 21.6%. The question says the energy to lift the bucket is wasted, so only the water counts: 15 kg, which gives 20.0%, matching the key (option C).
-- **2023 Q29 (value of p(r − q)).** Completing the square gives p = 2, q = −3/2, r = −1/2, so p(r − q) = 2. The key gives option F, which in my reading of the page text is 4√2 − 6. Either the stem or the option text was misread, or the key is wrong. Check the page image.
+Disputed questions, resolved against the page images:
 
-Questions I did not work out are not counted. The agreement rate covers only the questions I checked, not all 160.
+- **2022 Q17 (right-angled triangle probability): key E (2/5) is correct.** I misread the stem as the integers 1 to 5. The numbers are the square roots of 1 to 5. Four of the ten triples form a right-angled triangle: {1, √2, √3}, {1, √3, 2}, {1, 2, √5} and {√2, √3, √5}. 4/10 = 2/5.
+- **2022 Q32 (bucket efficiency): key C (20.0%) is correct.** My working counted the bucket's mass as useful work. The question says the energy to lift the bucket is wasted, so only the 15 kg of water counts: 150 × 0.2 / (250 × 0.6) = 20%.
+- **2023 Q29 (value of p(r − q)): key F (4√2 − 6) is correct.** I misread the stem as 2x², but it is √2·x². Completing the square gives p = √2, q = −3√2/2 and r = 4 − 9√2/2, so p(r − q) = 4√2 − 6.
+- **2021 Q8 (lamps in series): key D is correct.** The options are (19/20)²P, (19/20)P, P, (20/19)P and (20/19)²P. With the failed lamp short-circuited, the 19 lamps carry the same current over 19R instead of 20R, so the power is (20/19)P.
+
+So the answer key was right on all four disputes. The errors were in my reading or my reasoning, not in the key.
+
+Per-question status (✓ checked, ○ key only):
+
+**2020 S1**
+
+Q1 D ○ · Q2 C ○ · Q3 A ○ · Q4 A ○ · Q5 B ○ · Q6 D ○ · Q7 F ○ · Q8 F ○ · Q9 A ✓ · Q10 C ✓
+
+Q11 B ○ · Q12 D ○ · Q13 E ○ · Q14 C ○ · Q15 F ○ · Q16 D ○ · Q17 D ○ · Q18 G ○ · Q19 B ○ · Q20 A ✓
+
+Q21 B ✓ · Q22 B ✓ · Q23 E ○ · Q24 G ✓ · Q25 C ✓ · Q26 H ○ · Q27 A ✓ · Q28 D ○ · Q29 D ○ · Q30 B ○
+
+Q31 E ○ · Q32 F ○ · Q33 A ○ · Q34 C ✓ · Q35 E ○ · Q36 C ○ · Q37 D ○ · Q38 B ○ · Q39 C ○ · Q40 D ○
+
+
+**2021 S1**
+
+Q1 E ✓ · Q2 E ✓ · Q3 D ✓ · Q4 F ✓ · Q5 C ✓ · Q6 C ✓ · Q7 A ✓ · Q8 D ✓ · Q9 D ✓ · Q10 E ○
+
+Q11 F ✓ · Q12 H ✓ · Q13 F ✓ · Q14 B ✓ · Q15 B ✓ · Q16 C ○ · Q17 A ○ · Q18 D ✓ · Q19 H ○ · Q20 E ✓
+
+Q21 C ○ · Q22 G ○ · Q23 G ○ · Q24 B ○ · Q25 D ○ · Q26 D ○ · Q27 H ○ · Q28 D ✓ · Q29 E ✓ · Q30 B ○
+
+Q31 A ✓ · Q32 C ✓ · Q33 B ✓ · Q34 D ✓ · Q35 C ✓ · Q36 G ✓ · Q37 H ○ · Q38 D ✓ · Q39 B ✓ · Q40 E ✓
+
+
+**2022 S1**
+
+Q1 E ○ · Q2 A ✓ · Q3 D ✓ · Q4 G ✓ · Q5 D ✓ · Q6 A ○ · Q7 C ○ · Q8 G ✓ · Q9 B ✓ · Q10 D ○
+
+Q11 G ○ · Q12 C ○ · Q13 G ✓ · Q14 D ✓ · Q15 E ○ · Q16 D ○ · Q17 E ✓ · Q18 F ✓ · Q19 D ✓ · Q20 E ✓
+
+Q21 A ○ · Q22 E ○ · Q23 A ✓ · Q24 A ✓ · Q25 B ✓ · Q26 E ✓ · Q27 A ○ · Q28 F ✓ · Q29 B ○ · Q30 B ✓
+
+Q31 A ○ · Q32 C ✓ · Q33 D ✓ · Q34 E ✓ · Q35 D ✓ · Q36 F ○ · Q37 C ✓ · Q38 C ✓ · Q39 F ○ · Q40 G ✓
+
+
+**2023 S1**
+
+Q1 A ✓ · Q2 F ✓ · Q3 C ✓ · Q4 F ○ · Q5 F ✓ · Q6 B ✓ · Q7 D ○ · Q8 B ✓ · Q9 D ✓ · Q10 E ✓
+
+Q11 B ✓ · Q12 A ○ · Q13 H ✓ · Q14 C ✓ · Q15 B ○ · Q16 D ✓ · Q17 E ✓ · Q18 B ✓ · Q19 C ○ · Q20 A ✓
+
+Q21 H ✓ · Q22 D ✓ · Q23 A ✓ · Q24 D ✓ · Q25 G ✓ · Q26 C ✓ · Q27 E ○ · Q28 E ○ · Q29 F ✓ · Q30 B ○
+
+Q31 E ○ · Q32 B ✓ · Q33 C ✓ · Q34 G ○ · Q35 A ✓ · Q36 E ✓ · Q37 B ✓ · Q38 A ○ · Q39 G ✓ · Q40 A ✓
+
+
+
+Scoring scale (ESAT, for the 1 to 9 question): ESAT reports a score for each module on a scale of 1.0 to 9.0, recorded to one decimal place. Each module is equated and scaled separately. Sources: [ESAT FAQ, "What do my scores mean"](https://esat-tmua.ac.uk/faqs/what-do-my-scores-mean/) ("Scores are reported on a scale of 1.0 to 9.0"; "For the ESAT you will get a score per module") and [ESAT test results](https://esat-tmua.ac.uk/test-results) ("a score on a scale that runs from 1 (low) to 9 (high)"; "For the ESAT and the TARA each module is equated and scaled separately"). The ESAT Content Specification (May 2024) in the project files states that each correct answer scores 1 mark, with no deduction for wrong answers, and that results are reported separately for each part.
+
+The 40-question ENGAA papers are not scored on this scale. Their Section 1 scoring is one mark per correct answer with no penalty, as stated on the paper itself.
 
 ## 9. Answer-key note
 
-The answer keys are Bartol's and were supplied for checking. They are not reproduced here.
+The answer keys were supplied by Bartol for checking. They are not reproduced here beyond the per-question letters in section 8.
