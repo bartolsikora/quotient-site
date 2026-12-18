@@ -25,6 +25,14 @@ Settled choices for quo/tient. Record a new decision here before a thread relies
 13. **Feedback model.** Instant right/wrong feedback and a worked solution on every question. No scoring is stored.
 14. **Interview format.** Interview prompts are open questions with a framework and a plain-text model answer. They are not multiple choice.
 
+## Thread 3 decisions (2026-12-18)
+
+15. **Practice index in three tiers.** `/esat` lists free past papers, free prediction papers and paid prediction papers. The click-through set lives at `/esat/practice`.
+16. **Past papers link to official sources only.** The free tier links to the official ESAT preparation site run by UAT-UK (`https://esat-tmua.ac.uk/?p=809`), which publishes the ENGAA 2016 to 2023 papers and ESAT guides. No copies of past papers are hosted in the repo or on the site.
+17. **Paid tier is a placeholder.** Paid prediction papers show "Coming soon". No payment provider or payment code exists in the repo.
+18. **Countdown.** The home page counts down to 4 January 2027, from midnight UTC. Digits fade in on change. The animation is disabled under `prefers-reduced-motion`.
+19. **Click-through practice.** One question per screen with previous and next controls, a progress rule, a result summary, and the optional timed run. Answers are kept in memory for the visit only.
+
 ## Open
 
 - **Repository.** No GitHub repository is attached to this project yet. Thread 1 is built in the working container, not pushed anywhere. The owner/repo must be given before it can be pushed.

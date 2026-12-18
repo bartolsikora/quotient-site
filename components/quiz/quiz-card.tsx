@@ -15,31 +15,47 @@ export type RenderedQuestion = {
   explanation: ReactNode;
 };
 
+// Uncontrolled by default (question of the day). Pass `selected` and `onChoose` to control
+// the answer from a parent, as the click-through practice set does.
 export function QuizCard({
   question,
   number,
+  total,
   locked = false,
-  onAnswer,
+  selected: selectedProp,
+  onChoose,
 }: {
   question: RenderedQuestion;
   number?: number;
+  total?: number;
   locked?: boolean;
-  onAnswer?: (id: string, correct: boolean) => void;
+  selected?: number | null;
+  onChoose?: (index: number) => void;
 }) {
-  const [selected, setSelected] = useState<number | null>(null);
+  const [internal, setInternal] = useState<number | null>(null);
+  const controlled = selectedProp !== undefined;
+  const selected = controlled ? selectedProp : internal;
   const answered = selected !== null;
   const correct = selected === question.correctOption;
 
   function choose(index: number) {
     if (answered || locked) return;
-    setSelected(index);
-    onAnswer?.(question.id, index === question.correctOption);
+    if (controlled) {
+      onChoose?.(index);
+    } else {
+      setInternal(index);
+    }
   }
+
+  const label =
+    number !== undefined
+      ? `Question ${number}${total !== undefined ? ` of ${total}` : ""} · `
+      : null;
 
   return (
     <article className="border-t border-rule py-8">
       <p className="text-[14px] text-slate-ink">
-        {number !== undefined ? `Question ${number} · ` : null}
+        {label}
         {question.module} · {question.difficulty}
       </p>
       <div className="mt-3 font-serif text-[21px] leading-[1.5] text-ink">

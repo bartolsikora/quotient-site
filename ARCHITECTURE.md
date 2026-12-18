@@ -17,16 +17,19 @@ See [DECISIONS.md](./DECISIONS.md) for why.
 ```
 app/
   layout.tsx        Root layout: fonts, header, footer, analytics, KaTeX css
-  page.tsx          Home: headline and the admissions journey
-  globals.css       Tailwind import, brand colours, type base
+  page.tsx          Home: headline, ESAT countdown and the admissions journey
+  esat/page.tsx     ESAT practice index: three tiers and question of the day
+  esat/practice/page.tsx      Click-through starter practice set
+  globals.css       Tailwind import, brand colours, type base, count-in animation (motion-safe only)
 components/
   site-header.tsx   Wordmark and journey navigation
   site-footer.tsx
   wordmark.tsx      quo/tient wordmark (lavender slash)
+  countdown.tsx     Client: countdown to ESAT_DATE (4 January 2027, UTC)
   math.tsx          Server-side KaTeX component
   ui/button.tsx     Pill button (primary only)
-  quiz/quiz-card.tsx          Client: one question, instant feedback, worked solution
-  quiz/esat-paper.tsx         Client: module filter, optional timer, running score
+  quiz/quiz-card.tsx          Client: one question, instant feedback, worked solution. Controlled (selected/onChoose) or uncontrolled
+  quiz/esat-paper.tsx         Client: one question per screen, previous/next, result, optional timer
   quiz/esat-question-of-the-day.tsx  Server: date-based question of the day
 content/questions/
   types.ts          Question and InterviewPrompt types
@@ -49,6 +52,7 @@ The header follows the admissions journey: `/guides` (application guides), `/esa
 - Question shape: `prompt`, `options`, `correctOption` (zero-based index) and `explanation`, which holds the worked solution.
 - Maths uses `$...$` (inline) and `$$...$$` (display). Strings are converted to HTML on the server (`renderQuestion`), then passed to client cards. KaTeX never ships to the browser.
 - Client state is in memory only, for one visit. Nothing is stored or sent.
+- Practice is split across `/esat` (index: free past papers linked to official sources, free prediction papers, paid papers marked "Coming soon") and `/esat/practice` (click-through set).
 - Pacing: a full part is 27 questions in 40 minutes. The timer scales for smaller banks (`paperMinutes`).
 - Question of the day uses the UTC date and is rendered per request inside a Suspense boundary, because the `connection()` call requires it under Cache Components.
 

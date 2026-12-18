@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/button";
+import { EsatCountdown, ESAT_DATE_LABEL } from "@/components/countdown";
 import Link from "next/link";
 
 const steps = [
@@ -38,6 +39,16 @@ export default function HomePage() {
         </p>
         <div className="mt-10">
           <ButtonLink href="/guides">Read the application guides</ButtonLink>
+        </div>
+      </section>
+
+      <section aria-labelledby="countdown-heading" className="border-t border-rule py-14">
+        <h2 id="countdown-heading" className="font-serif text-[28px] leading-[1.2] text-ink">
+          Time until the ESAT
+        </h2>
+        <p className="mt-2 text-[17px] text-slate-ink">{ESAT_DATE_LABEL}</p>
+        <div className="mt-8">
+          <EsatCountdown />
         </div>
       </section>
 
