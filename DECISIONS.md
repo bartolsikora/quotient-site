@@ -33,15 +33,19 @@ Settled choices for quo/tient. Record a new decision here before a thread relies
 18. **Countdown.** The home page counts down to 4 January 2027, from midnight UTC. Digits fade in on change. The animation is disabled under `prefers-reduced-motion`.
 19. **Click-through practice.** One question per screen with previous and next controls, a progress rule, a result summary, and the optional timed run. Answers are kept in memory for the visit only.
 
+## Logo (2026-12-22)
+
+20. **Logo.** The wordmark is "quotient" with a leaning Lavender Grey italic t in place of the division slash, drawn as SVG outlines in `components/wordmark.tsx`. The tab icon is the same t. This replaces the "quo/tient" slash logo. Written uses of the name are unchanged.
+
 ## Thread 4 decisions (2026-12-22)
 
-20. **Exam-style practice replaces the instant-feedback click-through.** `/esat/practice` lists the papers. Each paper runs like the real test: a timed or untimed choice, a question navigator with flags, an end-exam confirmation, and no feedback until the end. The instant-feedback click-through from decision 19 is retired. Its one-question-at-a-time layout is replaced by the navigator layout.
-21. **Papers.** One paper per module (Maths 1, Maths 2, Physics), each full length at 27 questions in 40 minutes, plus a nine-question diagnostic (three per module) with a scaled timed run. Questions are original and tagged by topic in `content/questions/topics.ts`.
-22. **Results and solutions unlock with an email.** Results, the topic breakdown and worked solutions sit behind an email form. The email goes through `/api/esat-signup` to the same Apps Script web app as tutoring, with `source: "esat-results"`. The unlock is stored in the browser only (`quotient-esat-unlocked`). There are no accounts and no answers are stored.
-23. **Results show raw marks.** Each correct answer is 1 mark. The official score for each part is on a 1.0 to 9.0 scale, but the raw-to-scaled conversion is not published here, so the site shows raw marks only.
-24. **Results hexagon.** Each Maths or Physics paper has six topic axes, and each topic is a group of questions. The cohort average is a placeholder at 50% until real data exists. The label on the chart says so.
-25. **Colour schemes are an exam-only choice.** Off white (default), Steel Azure and Near black, all built from BRAND.md colours. They apply inside the exam only, and the rest of the site stays light.
-26. **Benchmarks.** There is no pass mark for any of the three universities, so /esat states that and quotes only UAT-UK's scaling (median 4.5, 90th percentile 7.0 per module). Third-party target scores are not published.
+21. **Exam-style practice replaces the instant-feedback click-through.** `/esat/practice` lists the papers. Each paper runs like the real test: a timed or untimed choice, a question navigator with flags, an end-exam confirmation, and no feedback until the end. The instant-feedback click-through from decision 19 is retired. Its one-question-at-a-time layout is replaced by the navigator layout.
+22. **Papers.** One paper per module (Maths 1, Maths 2, Physics), each full length at 27 questions in 40 minutes, plus a nine-question diagnostic (three per module) with a scaled timed run. Questions are original and tagged by topic in `content/questions/topics.ts`.
+23. **Results and solutions unlock with an email.** Results, the topic breakdown and worked solutions sit behind an email form. The email goes through `/api/esat-signup` to the same Apps Script web app as tutoring, with `source: "esat-results"`. The unlock is stored in the browser only (`quotient-esat-unlocked`). There are no accounts and no answers are stored.
+24. **Results show raw marks.** Each correct answer is 1 mark. The official score for each part is on a 1.0 to 9.0 scale, but the raw-to-scaled conversion is not published here, so the site shows raw marks only.
+25. **Results hexagon.** Each Maths or Physics paper has six topic axes, and each topic is a group of questions. The cohort average is a placeholder at 50% until real data exists. The label on the chart says so.
+26. **Colour schemes are an exam-only choice.** Off white (default), Steel Azure and Near black, all built from BRAND.md colours. They apply inside the exam only, and the rest of the site stays light.
+27. **Benchmarks.** There is no pass mark for any of the three universities, so /esat states that and quotes only UAT-UK's scaling (median 4.5, 90th percentile 7.0 per module). Third-party target scores are not published.
 
 ## Open
 
