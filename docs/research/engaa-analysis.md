@@ -8,7 +8,7 @@ This document describes the papers. It does not reproduce any question, stem, nu
 
 - 40 questions, 60 minutes, no calculator, no penalty for wrong answers. The guidance is 30 minutes per part.
 - That is about 1.5 minutes per question. The ESAT Mathematics 1 part gives 27 questions in 40 minutes, which is also about 1.5 minutes per question, so pacing matches the ESAT closely.
-- Options run from A to H in most questions, and some Part B questions have eight options. Several Part B items are combined-answer or "which statements are correct" items, which are not in the ESAT part format.
+- The number of options varies by question, up to eight (A to H). Several Part B items are combined-answer or "which statements are correct" items, which are not in the ESAT part format.
 - Answers are mostly exact: surds, fractions, logarithms, or quantities with units. A decimal answer is the exception. Exact working matters.
 
 ## 2. Topic mix
@@ -34,7 +34,7 @@ Maths and physics are roughly balanced across the paper, with physics items usua
 - Most questions are two- to four-step problems. A single step is rare, and five or more steps are rare too.
 - Part A is closer to the ESAT Mathematics 1 and Physics level. Part B is harder: it adds integration, binomial expansion, GP sums to infinity, and multi-concept physics.
 - The hardest items combine two topics (for example, a projectile with energy, or a circuit with a graph). The easiest are one-line manipulations.
-- The 2022 practice paper and the 2023 paper are harder in Part B than the 2020 paper. The 2021 paper is the most algebra-heavy.
+- My impression, not measured: the 2022 practice and 2023 papers are harder in Part B than the 2020 paper, and the 2021 paper is the most algebra-heavy.
 
 ## 4. How the distractors are built
 
@@ -47,7 +47,6 @@ Wrong options are often the result of one predictable error, so the distractor s
 - Unit slips (cm against m, minutes against seconds).
 - Taking the wrong root of a quadratic, or keeping a root that fails the domain check (for example, a logarithm of zero).
 
-A common pattern in the 2023 paper: several options are the same value written in different forms. Check the working by substituting back, not by matching the first form you see.
 
 ## 5. Scope against the ESAT content specification
 
@@ -68,7 +67,7 @@ A common pattern in the 2023 paper: several options are the same value written i
 - Give each question one correct option and 4 to 8 options in total. Build each wrong option from a named, specific error.
 - Require exact answers (surds, fractions, logs) where the topic allows, and avoid decimal answers that a calculator would give.
 - Aim for a difficulty spread of about a quarter routine, half two-step, and a quarter multi-step or combined-topic.
-- Include a diagram or graph in about a third of the questions, as the ENGAA papers do.
+- Include diagrams or graphs in a good share of the questions, as the ENGAA papers do.
 - Check each answer by substitution or a second method before publication, and record the working for the answer key.
 - Keep at least a few items per paper that require Part B tools (integration, binomial expansion, GP sums to infinity).
 
