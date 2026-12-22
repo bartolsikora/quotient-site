@@ -33,6 +33,12 @@ Settled choices for quo/tient. Record a new decision here before a thread relies
 18. **Countdown.** The home page counts down to 4 January 2027, from midnight UTC. Digits fade in on change. The animation is disabled under `prefers-reduced-motion`.
 19. **Click-through practice.** One question per screen with previous and next controls, a progress rule, a result summary, and the optional timed run. Answers are kept in memory for the visit only.
 
+## Interview bank (2026-12-22)
+
+20. **Interview bank scope.** Only six questions from Bartol's interview sheet are public, one or two from each of Maths, Motion, Electricity, Statics and Energy. The five generic sample prompts from Thread 2 are removed. Questions are typed data in `content/questions/interview.ts`.
+21. **Solutions are videos.** Bartol gives each solution in his own video, so the site carries no written answers or graphs. Each question has a placeholder tile (`components/solution-video.tsx`) until `videoUrl` is set.
+22. **Rest of the bank stays private.** The other questions and their worked answers are kept outside the repository, because the repository is public. The interview page no longer has a question of the day, since six questions are all listed.
+
 ## Open
 
 - **Repository.** No GitHub repository is attached to this project yet. Thread 1 is built in the working container, not pushed anywhere. The owner/repo must be given before it can be pushed.

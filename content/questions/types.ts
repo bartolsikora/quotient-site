@@ -15,12 +15,14 @@ export interface Question {
   explanation: string;
 }
 
-export interface InterviewPrompt {
+// Section headings from the interview question sheet.
+export type InterviewCategory = "Maths" | "Motion" | "Electricity" | "Statics" | "Energy";
+
+export interface InterviewQuestion {
   id: string;
-  topic: string;
+  category: InterviewCategory;
+  // Maths uses $...$ and $$...$$, as for ESAT questions.
   prompt: string;
-  // Steps to say aloud, in order.
-  framework: string[];
-  // Plain text model answer, no maths markup.
-  modelAnswer: string;
+  // Embed URL of Bartol's solution video. A placeholder tile shows until it is set.
+  videoUrl?: string;
 }
