@@ -4,7 +4,7 @@ import { TutoringForm } from "@/components/tutoring-form";
 import { CalendlyEmbed } from "@/components/calendly-embed";
 
 export const metadata: Metadata = {
-  title: "Tutoring | quo/tient",
+  title: "Tutoring | quotient",
   description: "One-to-one tutoring with the founder or a vetted tutor.",
 };
 

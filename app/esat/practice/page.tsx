@@ -5,7 +5,7 @@ import { esatQuestions } from "@/content/questions";
 import { renderQuestion } from "@/lib/render-question";
 
 export const metadata: Metadata = {
-  title: "ESAT starter practice set · quo/tient",
+  title: "ESAT starter practice set · quotient",
   description:
     "A free starter set of ESAT questions in Mathematics 1, Mathematics 2 and Physics, one at a time, with worked solutions.",
 };

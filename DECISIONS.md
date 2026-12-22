@@ -1,10 +1,10 @@
 # Decisions
 
-Settled choices for quo/tient. Record a new decision here before a thread relies on it. Each entry gives the date, the decision and the reason.
+Settled choices for quotient. Record a new decision here before a thread relies on it. Each entry gives the date, the decision and the reason.
 
 ## Settled (set by Bartol, 2026-12-17)
 
-1. **Name and visual direction.** The name is "quo/tient" and is final. The whole site follows BRAND.md: Off White paper, Steel Azure primary, Newsreader and Instrument Sans, no cards, gradients or stock imagery. Only the clean, distraction-free question layout is borrowed from Pearson VUE. Its heavy grey and blue colour scheme is not.
+1. **Name and visual direction.** The name is "quotient" (written as "quo/tient" until 22 December 2026) and is final. The whole site follows BRAND.md: Off White paper, Steel Azure primary, Newsreader and Instrument Sans, no cards, gradients or stock imagery. Only the clean, distraction-free question layout is borrowed from Pearson VUE. Its heavy grey and blue colour scheme is not.
 2. **ESAT modules and pacing.** Launch with Mathematics 1, Mathematics 2 and Physics. Use the standard 27 questions in 40 minutes. Chemistry is not in Phase 1.
 3. **Tutoring inquiry routing.** No paid email provider in Phase 1. Form submissions are posted to a Google Apps Script web app (`GOOGLE_SHEETS_WEBHOOK_URL`) that appends a row to a Google Sheet. The script can optionally send a notification with `MailApp.sendEmail`. All leads sit in one free sheet for review. This replaces the Resend or Formspree option in TECH_STACK.md.
 4. **Founder bio.** Bartol is the featured founder. He holds a Bachelor's and a Master's in Engineering Science from St John's College, University of Oxford, specialising in Mechanical Engineering. He has 6 years of admissions exam tutoring experience, the last 2 full-time. Open slots are shown for vetted external tutors alongside him. The bio page is built in the tutoring thread, not Thread 1.
@@ -35,7 +35,7 @@ Settled choices for quo/tient. Record a new decision here before a thread relies
 
 ## Logo (2026-12-22)
 
-20. **Logo.** The wordmark is "quotient" with a leaning Lavender Grey italic t in place of the division slash, drawn as SVG outlines in `components/wordmark.tsx`. The tab icon is the same t. This replaces the "quo/tient" slash logo. Written uses of the name are unchanged.
+20. **Logo.** The wordmark is "quotient" with a leaning Lavender Grey italic t in place of the division slash, drawn as SVG outlines in `components/wordmark.tsx`. The tab icon is the same t. This replaces the "quo/tient" slash logo. The name is written "quotient" everywhere.
 
 ## Tutoring booking (2026-12-22)
 

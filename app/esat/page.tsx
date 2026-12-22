@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "ESAT practice · quo/tient",
+  title: "ESAT practice · quotient",
   description:
     "ESAT practice: free past papers from the official source, free starter prediction papers, and paid prediction papers, coming soon.",
 };
@@ -28,7 +28,7 @@ export default function EsatPage() {
         </h2>
         <p className="mt-3 text-[17px] leading-[1.6] text-slate-ink">
           The ENGAA papers from 2016 to 2023, and the ESAT preparation guides, are published on
-          the official ESAT preparation site run by UAT-UK. quo/tient links to these official
+          the official ESAT preparation site run by UAT-UK. quotient links to these official
           files and does not host copies.
         </p>
         <p className="mt-4">

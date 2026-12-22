@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getAllGuides } from "@/lib/guides";
 
 export const metadata: Metadata = {
-  title: "Application guides | quo/tient",
+  title: "Application guides | quotient",
   description: "Guides to engineering applications: what to submit and when.",
 };
 

@@ -4,7 +4,7 @@ import { interviewQuestions, type InterviewQuestion } from "@/content/questions"
 import { renderMaths } from "@/lib/render-question";
 
 export const metadata: Metadata = {
-  title: "Interview practice · quo/tient",
+  title: "Interview practice · quotient",
   description:
     "Six engineering interview questions across maths, mechanics, electricity, statics and energy, with solution videos to follow.",
 };
