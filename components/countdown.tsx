@@ -64,10 +64,10 @@ export function EsatCountdown() {
       </dl>
       <div
         aria-hidden="true"
-        className="mt-8 h-[2px] w-full overflow-hidden bg-rule"
+        className="mx-auto mt-10 h-[5px] w-[60%] overflow-hidden rounded-full bg-rule"
       >
         <div
-          className="h-full origin-left bg-azure"
+          className="h-full origin-center rounded-full bg-azure"
           style={{ transform: `scaleX(${minuteLeft})` }}
         />
       </div>
