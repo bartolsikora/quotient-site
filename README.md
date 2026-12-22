@@ -1,4 +1,4 @@
-# quo/tient website
+# quotient website
 
 Next.js App Router site for engineering admissions guides, ESAT practice, interview questions and tutoring. See [ARCHITECTURE.md](./ARCHITECTURE.md) and [DECISIONS.md](./DECISIONS.md).
 
@@ -36,7 +36,7 @@ The tutoring form posts to a Google Apps Script web app, which appends each inqu
 
 ESAT results sign-ups post to the same URL with `source: "esat-results"` (fields: `email`, `paper`, `submittedAt`). Update the script to write those to a separate tab, so they stay apart from tutoring leads.
 
-1. Create a Google Sheet. Name it, for example, "quo/tient tutoring inquiries".
+1. Create a Google Sheet. Name it, for example, "quotient tutoring inquiries".
 2. In the sheet, choose **Extensions → Apps Script**.
 3. Delete the default code and paste in the script below.
 4. Optional: set `NOTIFY_EMAIL` to your address to get an email for each inquiry. Leave it as `""` to turn email off.
@@ -49,7 +49,7 @@ Apps Script web apps can only be redeployed as a new version. After you change t
 ### Apps Script code
 
 ```javascript
-// Receives tutoring inquiries from the quo/tient website and appends them to this sheet.
+// Receives tutoring inquiries from the quotient website and appends them to this sheet.
 const SHEET_NAME = 'Inquiries';
 // Set to your email address to receive a notification per inquiry, or leave "" to turn email off.
 const NOTIFY_EMAIL = '';
@@ -92,7 +92,7 @@ function doPost(e) {
 
 // Lets you open the URL in a browser to confirm the deployment is live.
 function doGet() {
-  return ContentService.createTextOutput('quo/tient inquiry endpoint is live.');
+  return ContentService.createTextOutput('quotient inquiry endpoint is live.');
 }
 ```
 

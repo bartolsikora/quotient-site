@@ -18,7 +18,7 @@ const instrumentSans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "quo/tient",
+  title: "quotient",
   description:
     "Application guides, ESAT practice, interview questions and tutoring for students applying to study engineering.",
 };

@@ -1,6 +1,6 @@
 import type { Question } from "./types";
 
-// Original starter questions written for quo/tient. Topics follow ESAT Mathematics 2 (topics labelled M and MM).
+// Original starter questions written for quotient. Topics follow ESAT Mathematics 2 (topics labelled M and MM).
 export const maths2: Question[] = [
   {
     id: "m2-001",

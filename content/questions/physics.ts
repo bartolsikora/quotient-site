@@ -1,6 +1,6 @@
 import type { Question } from "./types";
 
-// Original starter questions written for quo/tient. Topics follow ESAT Physics (topics labelled P and M).
+// Original starter questions written for quotient. Topics follow ESAT Physics (topics labelled P and M).
 export const physics: Question[] = [
   {
     id: "phy-001",

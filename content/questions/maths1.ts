@@ -1,6 +1,6 @@
 import type { Question } from "./types";
 
-// Original starter questions written for quo/tient. Topics follow ESAT Mathematics 1 (Appendix 1, topics labelled M).
+// Original starter questions written for quotient. Topics follow ESAT Mathematics 1 (Appendix 1, topics labelled M).
 export const maths1: Question[] = [
   {
     id: "m1-001",

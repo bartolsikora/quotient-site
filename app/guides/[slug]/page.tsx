@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) return {};
-  return { title: `${guide.title} | quo/tient`, description: guide.summary };
+  return { title: `${guide.title} | quotient`, description: guide.summary };
 }
 
 export default async function GuidePage({ params }: Props) {

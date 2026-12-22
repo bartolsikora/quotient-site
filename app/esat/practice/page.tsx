@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PAPERS } from "@/lib/esat-papers";
 
 export const metadata: Metadata = {
-  title: "ESAT practice · quo/tient",
+  title: "ESAT practice · quotient",
   description:
     "Exam-style ESAT practice: a diagnostic across three modules, and one paper per module, with results and worked solutions after you enter your email.",
 };

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import { EsatQuestionOfTheDay } from "@/components/quiz/esat-question-of-the-day";
 
 export const metadata: Metadata = {
-  title: "ESAT practice · quo/tient",
+  title: "ESAT practice · quotient",
   description:
     "ESAT practice: free past papers from the official source, free starter prediction papers, and paid prediction papers, coming soon.",
 };
@@ -55,22 +53,13 @@ export default function EsatPage() {
         </p>
       </section>
 
-      <section aria-labelledby="qotd-heading" className="pb-10">
-        <h2 id="qotd-heading" className="font-serif text-[28px] leading-[1.2] text-ink">
-          Question of the day
-        </h2>
-        <Suspense fallback={null}>
-          <EsatQuestionOfTheDay />
-        </Suspense>
-      </section>
-
       <section aria-labelledby="tier-free-past" className="border-t border-rule pt-10">
         <h2 id="tier-free-past" className="font-serif text-[28px] leading-[1.2] text-ink">
           Free past papers
         </h2>
         <p className="mt-3 text-[17px] leading-[1.6] text-slate-ink">
           The ENGAA papers from 2016 to 2023, and the ESAT preparation guides, are published on
-          the official ESAT preparation site run by UAT-UK. quo/tient links to these official
+          the official ESAT preparation site run by UAT-UK. quotient links to these official
           files and does not host copies.
         </p>
         <p className="mt-4">

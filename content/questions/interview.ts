@@ -1,70 +1,51 @@
-import type { InterviewPrompt } from "./types";
+import type { InterviewCategory, InterviewQuestion } from "./types";
 
-// Original engineering interview prompts. Each has a framework to say aloud and a plain-text model answer.
-export const interviewPrompts: InterviewPrompt[] = [
+// Public interview questions. Each has a solution video that Bartol records himself, so no written
+// answers are kept here. Maths uses $...$ (inline) and $$...$$ (display).
+
+export const interviewCategories: InterviewCategory[] = [
+  "Maths",
+  "Motion",
+  "Electricity",
+  "Statics",
+  "Energy",
+];
+
+export const interviewQuestions: InterviewQuestion[] = [
   {
-    id: "int-001",
-    topic: "Materials",
-    prompt: "A metal spoon left in a hot cup of tea feels hot long before a plastic one does. Why?",
-    framework: [
-      "Restate the question and say what is being compared (the rate of heat transfer, not the final temperature).",
-      "Identify the property that matters: thermal conductivity.",
-      "Explain the mechanism: free electrons carry thermal energy quickly through the metal.",
-      "Check with a contrast: a wooden spoon is also an insulator, which supports conduction as the cause.",
-    ],
-    modelAnswer:
-      "Both spoons end up at the temperature of the tea, so the difference is about how fast heat travels to your hand. Metals conduct heat much better than plastic, because their free electrons carry thermal energy quickly through the metal. The plastic spoon is a poor conductor, so heat reaches your fingers slowly. A wooden spoon behaves like the plastic one, which points to conduction as the cause.",
+    id: "maths-11",
+    category: "Maths",
+    prompt:
+      "Two dice are rolled, giving outcomes $d_1$ and $d_2$. A score is defined as $S = Ad_1 + Bd_2 + C$, where $A$, $B$ and $C$ are constants. Find $A$, $B$ and $C$ so that the possible values of $S$ cover the integers from 0 to 35 inclusive, with each outcome equally likely.",
   },
   {
-    id: "int-002",
-    topic: "Structures",
-    prompt: "Why do long bridges and railway tracks have expansion joints?",
-    framework: [
-      "Name the effect: most materials expand when heated.",
-      "Estimate the scale: a small expansion per metre adds up over a long span.",
-      "Propose the design response: leave gaps or sliding supports so the structure can move.",
-      "Consider the trade-off: joints need inspection and wear, especially under heavy traffic.",
-    ],
-    modelAnswer:
-      "Most materials expand when their temperature rises. Over a long span, even a small expansion per metre adds up to a large change in length. If the structure cannot move, stress builds up and it can buckle or crack. Expansion joints, and sliding supports on railway tracks, let the structure grow and shrink. The cost is maintenance, because the joints need regular inspection and can wear.",
+    id: "maths-07",
+    category: "Maths",
+    prompt:
+      "Hill's equation is $(F + \\alpha)(v + \\beta) = (F_0 + \\alpha)\\beta$, where $F$ is force, $v$ is muscle shortening velocity, and the rest are constants. Find a function for $P(v)$. Then, given $F_0 = 1$ and $\\alpha = \\beta = \\tfrac{1}{4}$, sketch the power curve and comment on the range of $v$, for positive shortening velocity, where the graph is useful.",
   },
   {
-    id: "int-003",
-    topic: "Estimation",
-    prompt: "Roughly how many tennis balls would fit inside a classroom?",
-    framework: [
-      "State your assumptions about the room size and the ball size.",
-      "Estimate the room volume and the volume of one ball.",
-      "Adjust for packing: spheres fill only about 60% of a space.",
-      "Sanity-check the final number against something you can picture.",
-    ],
-    modelAnswer:
-      "Assume the classroom is about 8 m by 8 m by 3 m, a volume of roughly 200 m³. A tennis ball is about 6.5 cm across, so it sits in a cube of about 0.07 m on each side, roughly 3.4 × 10⁻⁴ m³. Because spheres pack to about 60% of the space, each ball takes about 5.7 × 10⁻⁴ m³. Dividing gives roughly 350,000 balls. As a check, that is about 1,750 balls per cubic metre, which is plausible for a loose pile.",
+    id: "motion-01",
+    category: "Motion",
+    prompt:
+      "A point mass sits on top of a circle of radius $r$. At what angle from the vertical does the mass leave the surface?",
   },
   {
-    id: "int-004",
-    topic: "Mechanics",
-    prompt: "Why does a bicycle stay upright when it is moving but tip over when it stops?",
-    framework: [
-      "Name the two stabilising effects: spinning wheels and steering.",
-      "Explain how each one corrects a lean.",
-      "Note the limits: both weaken at low speed and vanish when stopped.",
-      "Connect it to design: the trail of the front fork helps steering self-centre.",
-    ],
-    modelAnswer:
-      "The spinning wheels act like gyroscopes, and their angular momentum resists tilting. Steering also corrects a lean: when the bike leans, turning the front wheel moves the contact point back under the centre of mass. Both effects weaken at low speed and disappear when the bike stops, so it falls over. The exact balance of these effects is still discussed, but both contribute.",
+    id: "electricity-01",
+    category: "Electricity",
+    prompt:
+      "A resistor $R$ is in series with a battery of EMF $V$ and internal resistance $r$. What is the maximum power that can be extracted from the resistor, and at what value of $R$ is it maximised?",
   },
   {
-    id: "int-005",
-    topic: "Electricity",
-    prompt: "Why are high-voltage cables used for long-distance power transmission?",
-    framework: [
-      "Write the power relationship: for a given power, higher voltage means lower current.",
-      "Write the loss relationship: power lost in a cable is I squared R.",
-      "Explain the trade-off: higher voltage needs better insulation and clearance.",
-      "Name the practical solution: transformers step the voltage up for transmission and down for homes.",
-    ],
-    modelAnswer:
-      "For a fixed power, P = VI, so a higher voltage needs a smaller current. Power lost in the cable is I²R, so halving the current cuts the loss to a quarter. Transformers step the voltage up for long-distance transmission and back down for homes. The trade-off is that higher voltages need more insulation, larger clearances and stricter safety measures.",
+    id: "statics-03",
+    category: "Statics",
+    prompt:
+      "A spherical pressure vessel has radius $r$ and wall thickness $t$, and is under internal pressure $p$. What is the stress in the wall as a function of $p$, $r$ and $t$?",
+  },
+  {
+    id: "energy-01",
+    category: "Energy",
+    prompt:
+      "On a frozen lake, the ice is $-10\\,^\\circ\\text{C}$ at the upper surface and $0\\,^\\circ\\text{C}$ at the lower surface, which is in contact with water. The ice layer is 10 mm thick. The thermal conductivity of ice is 2.013 W m$^{-1}$ K$^{-1}$, its density is 920 kg m$^{-3}$, and the latent heat of fusion of water is 335 kJ kg$^{-1}$. Calculate the rate of heat conduction through the ice. Estimate the instantaneous rate of increase of ice thickness, $dx/dt$, ignoring the heat capacity of the ice. Explain why water freezes first at the surface, and what the benefits of this are.",
   },
 ];

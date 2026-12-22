@@ -18,9 +18,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { paper } = await params;
   const found = getPaper(paper);
-  if (!found) return { title: "ESAT practice · quo/tient" };
+  if (!found) return { title: "ESAT practice · quotient" };
   return {
-    title: `${found.title} · ESAT practice · quo/tient`,
+    title: `${found.title} · ESAT practice · quotient`,
     description: found.description,
   };
 }
