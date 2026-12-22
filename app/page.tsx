@@ -1,5 +1,8 @@
+import { Suspense } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { EsatCountdown, ESAT_DATE_LABEL } from "@/components/countdown";
+import { IntroVideoPlaceholder } from "@/components/intro-video-placeholder";
+import { EsatQuestionOfTheDay } from "@/components/quiz/esat-question-of-the-day";
 import Link from "next/link";
 
 const steps = [
@@ -42,6 +45,10 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section aria-label="Intro video" className="pb-14 sm:pb-20">
+        <IntroVideoPlaceholder />
+      </section>
+
       <section aria-labelledby="countdown-heading" className="border-t border-rule py-14">
         <h2 id="countdown-heading" className="font-serif text-[28px] leading-[1.2] text-ink">
           Time until the ESAT
@@ -50,6 +57,15 @@ export default function HomePage() {
         <div className="mt-8">
           <EsatCountdown />
         </div>
+      </section>
+
+      <section aria-labelledby="qotd-heading" className="border-t border-rule py-14">
+        <h2 id="qotd-heading" className="font-serif text-[28px] leading-[1.2] text-ink">
+          Question of the day
+        </h2>
+        <Suspense fallback={null}>
+          <EsatQuestionOfTheDay />
+        </Suspense>
       </section>
 
       <section className="border-t border-rule py-14">
