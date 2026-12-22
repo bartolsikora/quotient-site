@@ -7,6 +7,9 @@ import { paperMinutes } from "@/lib/quiz";
 import { renderQuestion } from "@/lib/render-question";
 import { topicOf } from "@/content/questions/topics";
 
+// Unknown paper names return 404 rather than rendering a blank page.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return PAPERS.map((p) => ({ paper: p.slug }));
 }
