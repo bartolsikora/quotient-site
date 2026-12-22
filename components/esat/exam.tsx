@@ -14,9 +14,10 @@ import { cn } from "@/lib/utils";
 
 export type ExamQuestion = RenderedQuestion & { topic: string };
 
-type Scheme = "standard" | "soft" | "dark";
+type Scheme = "standard" | "azure" | "ink";
 
-// Colour schemes are chosen inside the exam only. Each sets the exam's own CSS variables.
+// Colour schemes are chosen inside the exam only, and use the brand palette from BRAND.md.
+// Each sets the exam's own CSS variables.
 const SCHEMES: Record<Scheme, { label: string; vars: Record<string, string> }> = {
   standard: {
     label: "Off white",
@@ -26,26 +27,29 @@ const SCHEMES: Record<Scheme, { label: string; vars: Record<string, string> }> =
       "--exam-muted": "#5c6066",
       "--exam-rule": "#dadbd6",
       "--exam-accent": "#084887",
+      "--exam-on-accent": "#fdfdf8",
     },
   },
-  soft: {
-    label: "Soft grey",
+  azure: {
+    label: "Steel Azure",
     vars: {
-      "--exam-bg": "#eceee9",
-      "--exam-ink": "#1a1a1a",
-      "--exam-muted": "#4d5258",
-      "--exam-rule": "#c2c5be",
-      "--exam-accent": "#084887",
+      "--exam-bg": "#084887",
+      "--exam-ink": "#fdfdf8",
+      "--exam-muted": "#dadbd6",
+      "--exam-rule": "#909cc2",
+      "--exam-accent": "#fdfdf8",
+      "--exam-on-accent": "#084887",
     },
   },
-  dark: {
-    label: "Dark",
+  ink: {
+    label: "Near black",
     vars: {
-      "--exam-bg": "#1b1e24",
-      "--exam-ink": "#eceee9",
-      "--exam-muted": "#a9aeb8",
-      "--exam-rule": "#3a3f49",
+      "--exam-bg": "#1a1a1a",
+      "--exam-ink": "#fdfdf8",
+      "--exam-muted": "#dadbd6",
+      "--exam-rule": "#5c6066",
       "--exam-accent": "#909cc2",
+      "--exam-on-accent": "#1a1a1a",
     },
   },
 };
@@ -62,7 +66,7 @@ function formatRemaining(ms: number): string {
 const outline =
   "rounded-full border border-[var(--exam-accent)] px-5 py-2 text-[15px] font-medium text-[var(--exam-accent)] hover:opacity-80 disabled:opacity-35";
 const solid =
-  "rounded-full bg-[var(--exam-accent)] px-5 py-2 text-[15px] font-medium text-[#fdfdf8] hover:opacity-90 disabled:opacity-35";
+  "rounded-full bg-[var(--exam-accent)] px-5 py-2 text-[15px] font-medium text-[var(--exam-on-accent)] hover:opacity-90 disabled:opacity-35";
 
 type Stage = "setup" | "exam" | "ended";
 
@@ -157,7 +161,9 @@ export function EsatExam({
             nothing is deducted for a wrong answer. Calculators are not allowed, so work on paper.
             {isDiagnostic
               ? " This diagnostic has three questions from each module."
-              : ` The full ESAT part has 27 questions in 40 minutes. This paper has ${questions.length}, so the timed run is ${minutes} minutes.`}
+              : questions.length === 27
+                ? " This is a full-length part: 27 questions in 40 minutes."
+                : ` The full ESAT part has 27 questions in 40 minutes. This paper has ${questions.length}, so the timed run is ${minutes} minutes.`}
           </p>
 
           <fieldset className="mt-8">
@@ -199,7 +205,7 @@ export function EsatExam({
                   className={cn(
                     "rounded-full border px-4 py-1.5 text-[15px]",
                     scheme === key
-                      ? "border-[var(--exam-accent)] bg-[var(--exam-accent)] text-[#fdfdf8]"
+                      ? "border-[var(--exam-accent)] bg-[var(--exam-accent)] text-[var(--exam-on-accent)]"
                       : "border-[var(--exam-rule)] text-[var(--exam-muted)] hover:border-[var(--exam-accent)]",
                   )}
                 >

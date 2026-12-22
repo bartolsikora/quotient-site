@@ -45,8 +45,8 @@ export function EmailGate({
     <div className="border-t border-[var(--exam-rule)] pt-8">
       <h2 className="font-serif text-[28px] leading-[1.2]">Your paper is marked</h2>
       <p className="mt-3 max-w-[40rem] text-[17px] leading-[1.6] text-[var(--exam-muted)]">
-        Enter your email to see your score, a breakdown by topic and the worked solution to every
-        question. The email is used to send this breakdown. Nothing else is sent unless you ask.
+        Enter your email to unlock your score, your breakdown by topic and the worked solution to
+        every question. We keep your email to send occasional ESAT practice updates.
       </p>
       <form onSubmit={onSubmit} className="mt-6 flex max-w-[30rem] flex-col gap-3">
         <label className="text-[15px]" htmlFor="esat-email">
@@ -64,7 +64,7 @@ export function EmailGate({
         <button
           type="submit"
           disabled={status === "sending"}
-          className="self-start rounded-full bg-[var(--exam-accent)] px-6 py-2.5 text-[16px] font-medium text-[#fdfdf8] hover:opacity-90 disabled:opacity-50"
+          className="self-start rounded-full bg-[var(--exam-accent)] px-6 py-2.5 text-[16px] font-medium text-[var(--exam-on-accent)] hover:opacity-90 disabled:opacity-50"
         >
           {status === "sending" ? "Sending…" : "Unlock results"}
         </button>

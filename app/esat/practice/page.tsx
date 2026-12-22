@@ -44,8 +44,8 @@ export default function EsatPracticePage() {
       </ul>
 
       <p className="mt-10 max-w-[40rem] text-[15px] leading-[1.6] text-slate-ink">
-        These papers are shorter than the real test. The full ESAT part has 27 questions in 40
-        minutes, and the timed run here is scaled to the number of questions.
+        Each module paper has 27 questions in 40 minutes, the same as a part of the real test. The
+        diagnostic is shorter, so its timed run is scaled to its nine questions.
       </p>
     </div>
   );

@@ -48,8 +48,10 @@ export default function EsatPage() {
           Target scores for Oxford, Cambridge and Imperial
         </h3>
         <p className="mt-3 max-w-[40rem] text-[17px] leading-[1.6] text-slate-ink">
-          Benchmark scores for each university are to be confirmed against its current published
-          guidance before this section is finalised.
+          There is no pass mark. Cambridge and Imperial say so, and Oxford says it looks at the ESAT
+          alongside the rest of an application, with no set weighting. UAT-UK scales scores so that
+          the median candidate scores 4.5 and a score of 7.0 sits at the 90th percentile in each
+          module. Any &ldquo;target score&rdquo; you see online is not set by the universities.
         </p>
       </section>
 
