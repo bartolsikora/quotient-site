@@ -34,8 +34,8 @@ components/
 content/questions/
   types.ts          Question and InterviewPrompt types
   maths1.ts, maths2.ts, physics.ts   ESAT starter bank (10 each)
-  interview.ts      Interview prompts with framework and model answer
-  index.ts          Exports esatQuestions and interviewPrompts
+  interview.ts      Six public interview questions: category, prompt, optional videoUrl (no written answers)
+  index.ts          Exports esatQuestions, interviewQuestions and interviewCategories
 lib/
   utils.ts          cn()
   quiz.ts           Question of the day, paper pacing (pure functions)
