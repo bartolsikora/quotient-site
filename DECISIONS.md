@@ -33,11 +33,19 @@ Settled choices for quo/tient. Record a new decision here before a thread relies
 18. **Countdown.** The home page counts down to 4 January 2027, from midnight UTC. Digits fade in on change. The animation is disabled under `prefers-reduced-motion`.
 19. **Click-through practice.** One question per screen with previous and next controls, a progress rule, a result summary, and the optional timed run. Answers are kept in memory for the visit only.
 
+## Logo (2026-12-22)
+
+20. **Logo.** The wordmark is "quotient" with a leaning Lavender Grey italic t in place of the division slash, drawn as SVG outlines in `components/wordmark.tsx`. The tab icon is the same t. This replaces the "quo/tient" slash logo. Written uses of the name are unchanged.
+
+## Tutoring booking (2026-12-22)
+
+21. **Calendly booking widget.** The `/tutoring` page embeds Bartol's Calendly event inline, under the inquiry form, under the heading "Need more info? Book a short call". It loads Calendly's script and stylesheet from `assets.calendly.com` in the client component `components/calendly-embed.tsx`. No booking data is stored in the repo, and no Calendly API key is used. The event is `compos-interview-i-with-bartol`. Bartol to confirm this is the right event type for general info calls.
+
 ## Interview bank (2026-12-22)
 
-20. **Interview bank scope.** Only six questions from Bartol's interview sheet are public, one or two from each of Maths, Motion, Electricity, Statics and Energy. The five generic sample prompts from Thread 2 are removed. Questions are typed data in `content/questions/interview.ts`.
-21. **Solutions are videos.** Bartol gives each solution in his own video, so the site carries no written answers or graphs. Each question has a placeholder tile (`components/solution-video.tsx`) until `videoUrl` is set.
-22. **Rest of the bank stays private.** The other questions and their worked answers are kept outside the repository, because the repository is public. The interview page no longer has a question of the day, since six questions are all listed.
+22. **Interview bank scope.** Only six questions from Bartol's interview sheet are public, one or two from each of Maths, Motion, Electricity, Statics and Energy. The five generic sample prompts from Thread 2 are removed. Questions are typed data in `content/questions/interview.ts`.
+23. **Solutions are videos.** Bartol gives each solution in his own video, so the site carries no written answers or graphs. Each question has a placeholder tile (`components/solution-video.tsx`) until `videoUrl` is set.
+24. **Rest of the bank stays private.** The other questions and their worked answers are kept outside the repository, because the repository is public. The interview page no longer has a question of the day, since six questions are all listed.
 
 ## Open
 

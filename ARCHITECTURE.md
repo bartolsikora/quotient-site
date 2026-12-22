@@ -24,7 +24,7 @@ app/
 components/
   site-header.tsx   Wordmark and journey navigation
   site-footer.tsx
-  wordmark.tsx      quo/tient wordmark (lavender slash)
+  wordmark.tsx      quotient wordmark (lavender italic t, SVG outlines)
   countdown.tsx     Client: countdown to ESAT_DATE (4 January 2027, UTC)
   math.tsx          Server-side KaTeX component
   ui/button.tsx     Pill button (primary only)
