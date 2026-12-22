@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import { EsatQuestionOfTheDay } from "@/components/quiz/esat-question-of-the-day";
 
 export const metadata: Metadata = {
   title: "ESAT practice · quo/tient",
@@ -22,15 +20,6 @@ export default function EsatPage() {
           Practice is grouped in three tiers. Start with the official past papers, then work
           through the free starter set. Paid prediction papers are still in preparation.
         </p>
-      </section>
-
-      <section aria-labelledby="qotd-heading" className="pb-10">
-        <h2 id="qotd-heading" className="font-serif text-[28px] leading-[1.2] text-ink">
-          Question of the day
-        </h2>
-        <Suspense fallback={null}>
-          <EsatQuestionOfTheDay />
-        </Suspense>
       </section>
 
       <section aria-labelledby="tier-free-past" className="border-t border-rule pt-10">

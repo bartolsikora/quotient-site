@@ -37,6 +37,10 @@ Settled choices for quo/tient. Record a new decision here before a thread relies
 
 20. **Logo.** The wordmark is "quotient" with a leaning Lavender Grey italic t in place of the division slash, drawn as SVG outlines in `components/wordmark.tsx`. The tab icon is the same t. This replaces the "quo/tient" slash logo. Written uses of the name are unchanged.
 
+## Tutoring booking (2026-12-22)
+
+21. **Calendly booking widget.** The `/tutoring` page embeds Bartol's Calendly event inline, under the inquiry form, under the heading "Need more info? Book a short call". It loads Calendly's script and stylesheet from `assets.calendly.com` in the client component `components/calendly-embed.tsx`. No booking data is stored in the repo, and no Calendly API key is used. The event is `compos-interview-i-with-bartol`. Bartol to confirm this is the right event type for general info calls.
+
 ## Open
 
 - **Repository.** No GitHub repository is attached to this project yet. Thread 1 is built in the working container, not pushed anywhere. The owner/repo must be given before it can be pushed.
