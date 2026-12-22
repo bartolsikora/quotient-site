@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { founder, vettedTutors, type Tutor } from "@/content/tutors";
 import { TutoringForm } from "@/components/tutoring-form";
+import { CalendlyEmbed } from "@/components/calendly-embed";
 
 export const metadata: Metadata = {
   title: "Tutoring | quo/tient",
@@ -60,6 +61,14 @@ export default function TutoringPage() {
         </p>
         <div className="mt-8">
           <TutoringForm />
+        </div>
+
+        <div className="mt-16 border-t border-rule pt-8">
+          <h3 className="font-serif text-[24px] text-ink">Need more info? Book a short call</h3>
+          <p className="mt-3 text-slate-ink">
+            Pick a time in the calendar below to talk before you send an inquiry.
+          </p>
+          <CalendlyEmbed />
         </div>
       </section>
     </div>
