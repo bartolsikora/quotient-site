@@ -33,11 +33,14 @@ export function EsatCountdown() {
   const [remaining, setRemaining] = useState<number | null>(null);
 
   useEffect(() => {
-    const tick = () => setRemaining(ESAT_TARGET - Date.now());
+    // Read the clock once per frame so the sand moves continuously.
+    let frame = 0;
+    const tick = () => {
+      setRemaining(ESAT_TARGET - Date.now());
+      frame = window.requestAnimationFrame(tick);
+    };
     tick();
-    // Ten updates a second keeps the sand draining smoothly.
-    const id = window.setInterval(tick, 100);
-    return () => window.clearInterval(id);
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   if (remaining !== null && remaining <= 0) {
@@ -60,7 +63,10 @@ export function EsatCountdown() {
   const minuteLeft = remaining === null ? 1 : (remaining % MINUTE_MS) / MINUTE_MS;
   const topSandHeight = BULB_HEIGHT * minuteLeft;
   const bottomSandHeight = BULB_HEIGHT * (1 - minuteLeft);
-  const streamVisible = minuteLeft > 0.02 && minuteLeft < 0.98;
+  const pileTop = BOTTOM_Y - bottomSandHeight;
+
+  // One grain falls each second. The key changes with the second, so the animation restarts.
+  const secondKey = remaining === null ? 0 : Math.floor(remaining / 1000);
 
   return (
     <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto] items-start gap-x-2 sm:gap-x-4">
@@ -69,12 +75,12 @@ export function EsatCountdown() {
           {index > 0 && (
             <span
               aria-hidden="true"
-              className="font-serif text-[40px] leading-none text-azure sm:text-[56px]"
+              className="pt-4 font-serif text-[40px] leading-none text-azure sm:text-[56px]"
             >
               :
             </span>
           )}
-          <div className="text-center">
+          <div className="border-t border-azure pt-4 text-center">
             <div
               key={unit.value}
               className="count-in font-serif text-[40px] leading-none tabular-nums text-azure sm:text-[56px]"
@@ -91,7 +97,7 @@ export function EsatCountdown() {
         viewBox="0 0 48 72"
         width="40"
         height="60"
-        className="ml-1 mt-1 text-azure sm:ml-3 sm:h-[72px] sm:w-[48px]"
+        className="ml-1 mt-5 text-azure sm:ml-3 sm:h-[72px] sm:w-[48px]"
       >
         <defs>
           <clipPath id="hourglass-upper">
@@ -130,7 +136,7 @@ export function EsatCountdown() {
         <g clipPath="url(#hourglass-lower)">
           <rect
             x="0"
-            y={BOTTOM_Y - bottomSandHeight}
+            y={pileTop}
             width="48"
             height={bottomSandHeight}
             fill="currentColor"
@@ -138,7 +144,7 @@ export function EsatCountdown() {
           />
           <rect
             x="0"
-            y={BOTTOM_Y - bottomSandHeight}
+            y={pileTop}
             width="48"
             height={bottomSandHeight}
             fill="url(#sand-grain)"
@@ -146,19 +152,23 @@ export function EsatCountdown() {
           />
         </g>
 
-        {/* Grains falling through the neck while sand is draining. */}
-        {streamVisible && (
-          <line
-            x1="24"
-            y1={NECK_Y}
-            x2="24"
-            y2={BOTTOM_Y - bottomSandHeight}
-            stroke="currentColor"
-            strokeWidth="1"
-            strokeDasharray="1.5 1.5"
-            strokeOpacity="0.6"
+        {/* A single grain drops through the neck once every second. */}
+        <circle key={secondKey} cx="24" cy={NECK_Y} r="1.1" fill="currentColor">
+          <animate
+            attributeName="cy"
+            from={NECK_Y}
+            to={pileTop}
+            dur="0.85s"
+            fill="freeze"
           />
-        )}
+          <animate
+            attributeName="opacity"
+            values="0.9;0.9;0"
+            keyTimes="0;0.85;1"
+            dur="1s"
+            fill="freeze"
+          />
+        </circle>
 
         {/* Glass outline and frame caps. */}
         <path
