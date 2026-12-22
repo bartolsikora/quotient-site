@@ -1,7 +1,7 @@
 // Placeholder for the intro video. Replace the inner box with a player once the film is ready.
 export function IntroVideoPlaceholder() {
   return (
-    <figure aria-labelledby="intro-video-caption">
+    <figure aria-labelledby="intro-video-caption" className="max-w-[720px]">
       <div className="relative flex aspect-video w-full items-center justify-center border border-rule bg-paper">
         <span
           aria-hidden="true"

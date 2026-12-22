@@ -45,10 +45,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-label="Intro video" className="pb-14 sm:pb-20">
-        <IntroVideoPlaceholder />
-      </section>
-
       <section aria-labelledby="countdown-heading" className="border-t border-rule py-14">
         <h2 id="countdown-heading" className="font-serif text-[28px] leading-[1.2] text-ink">
           Time until the ESAT
@@ -57,6 +53,10 @@ export default function HomePage() {
         <div className="mt-8">
           <EsatCountdown />
         </div>
+      </section>
+
+      <section aria-label="Intro video" className="border-t border-rule py-14">
+        <IntroVideoPlaceholder />
       </section>
 
       <section aria-labelledby="qotd-heading" className="border-t border-rule py-14">
