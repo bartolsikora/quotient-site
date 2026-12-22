@@ -20,7 +20,36 @@ export default function EsatPage() {
         </h1>
         <p className="mt-6 max-w-[40rem] text-[19px] leading-[1.6] text-slate-ink">
           Practice is grouped in three tiers. Start with the official past papers, then work
-          through the free starter set. Paid prediction papers are still in preparation.
+          through the free prediction papers. Paid prediction papers are still in preparation.
+        </p>
+      </section>
+
+      <section aria-labelledby="what-heading" className="border-t border-rule pt-10 pb-10">
+        <h2 id="what-heading" className="font-serif text-[28px] leading-[1.2] text-ink">
+          What the ESAT is
+        </h2>
+        <p className="mt-3 max-w-[40rem] text-[17px] leading-[1.6] text-slate-ink">
+          The Engineering and Science Admissions Test is a computer-based test that some
+          universities use for engineering and science courses. It is run by UAT-UK. Each part has
+          27 multiple-choice questions in 40 minutes. Calculators are not allowed. Each correct
+          answer scores 1 mark, and nothing is deducted for a wrong answer.
+        </p>
+
+        <h3 className="mt-8 font-serif text-[22px] leading-[1.3] text-ink">How it is divided</h3>
+        <p className="mt-3 max-w-[40rem] text-[17px] leading-[1.6] text-slate-ink">
+          The test has five parts: Mathematics 1, Biology, Chemistry, Physics and Mathematics 2.
+          Most courses ask for Mathematics 1 and two further parts. Each part is timed separately
+          and reported separately, on a scale from 1.0 to 9.0. For engineering, this site covers
+          Mathematics 1, Mathematics 2 and Physics. Check each course’s own list before you
+          choose your parts.
+        </p>
+
+        <h3 className="mt-8 font-serif text-[22px] leading-[1.3] text-ink">
+          Target scores for Oxford, Cambridge and Imperial
+        </h3>
+        <p className="mt-3 max-w-[40rem] text-[17px] leading-[1.6] text-slate-ink">
+          Benchmark scores for each university are to be confirmed against its current published
+          guidance before this section is finalised.
         </p>
       </section>
 
@@ -62,11 +91,12 @@ export default function EsatPage() {
           <li className="py-5">
             <Link href="/esat/practice" className="group block">
               <h3 className="font-serif text-[22px] leading-[1.3] text-azure group-hover:underline">
-                Starter practice set
+                Diagnostic and module papers
               </h3>
               <p className="mt-2 text-[17px] leading-[1.6] text-slate-ink">
-                30 original questions across Mathematics 1, Mathematics 2 and Physics. One question
-                per screen, with instant feedback, worked solutions and an optional timed run.
+                A nine-question diagnostic, then one paper each in Mathematics 1, Mathematics 2 and
+                Physics. Timed or untimed, with a navigator and flags, like the real test. Results
+                and worked solutions unlock with your email.
               </p>
             </Link>
           </li>

@@ -33,7 +33,18 @@ Settled choices for quo/tient. Record a new decision here before a thread relies
 18. **Countdown.** The home page counts down to 4 January 2027, from midnight UTC. Digits fade in on change. The animation is disabled under `prefers-reduced-motion`.
 19. **Click-through practice.** One question per screen with previous and next controls, a progress rule, a result summary, and the optional timed run. Answers are kept in memory for the visit only.
 
+## Thread 4 decisions (2026-12-22)
+
+20. **Exam-style practice replaces the instant-feedback click-through.** `/esat/practice` lists the papers. Each paper runs like the real test: a timed or untimed choice, a question navigator with flags, an end-exam confirmation, and no feedback until the end. The instant-feedback click-through from decision 19 is retired. Its one-question-at-a-time layout is replaced by the navigator layout.
+21. **Papers.** One paper per module (Maths 1, Maths 2, Physics), each with the 10 questions in the current bank, plus a nine-question diagnostic (three per module). A full part is 27 questions in 40 minutes, so timed runs are scaled to the question count (10 questions gives 15 minutes). The 17 extra questions per module are content work.
+22. **Results and solutions unlock with an email.** Results, the topic breakdown and worked solutions sit behind an email form. The email goes through `/api/esat-signup` to the same Apps Script web app as tutoring, with `source: "esat-results"`. The unlock is stored in the browser only (`quotient-esat-unlocked`). There are no accounts and no answers are stored.
+23. **Results show raw marks.** Each correct answer is 1 mark. The official score for each part is on a 1.0 to 9.0 scale, but the raw-to-scaled conversion is not published here, so the site shows raw marks only.
+24. **Results hexagon.** Each Maths or Physics paper has six topic axes, and each topic is a group of questions. The cohort average is a placeholder at 50% until real data exists. The label on the chart says so.
+25. **Colour schemes are an exam-only choice.** Off white (default), Soft grey and Dark. They apply inside the exam only, so the rest of the site still follows BRAND.md (light mode only). This is a deliberate exception that Bartol should confirm.
+
 ## Open
 
 - **Repository.** No GitHub repository is attached to this project yet. Thread 1 is built in the working container, not pushed anywhere. The owner/repo must be given before it can be pushed.
+- **ESAT benchmark scores.** Oxford, Cambridge and Imperial target scores are not yet confirmed. The /esat page says so.
+- **Paper length.** Each module has 10 questions, not 27. Content work is needed before the papers match a full part.
 - **Guide content and sources.** Not decided. Needs Bartol's input before writing guides.

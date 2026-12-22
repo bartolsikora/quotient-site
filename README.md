@@ -34,6 +34,8 @@ The file name becomes the URL: `content/guides/oxford-application.mdx` is served
 
 The tutoring form posts to a Google Apps Script web app, which appends each inquiry as a row in a Google Sheet. No paid email service is needed.
 
+ESAT results sign-ups post to the same URL with `source: "esat-results"` (fields: `email`, `paper`, `submittedAt`). Update the script to write those to a separate tab, so they stay apart from tutoring leads.
+
 1. Create a Google Sheet. Name it, for example, "quo/tient tutoring inquiries".
 2. In the sheet, choose **Extensions → Apps Script**.
 3. Delete the default code and paste in the script below.
