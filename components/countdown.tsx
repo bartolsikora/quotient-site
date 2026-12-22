@@ -7,11 +7,17 @@ export const ESAT_DATE_LABEL = "4 January 2027";
 const ESAT_TARGET = Date.UTC(2027, 0, 4);
 const MINUTE_MS = 60_000;
 
-// Hourglass geometry in its own 56 by 88 box. The neck sits at y = 44.
-const BULB_TOP = 4;
-const NECK = 44;
-const BULB_BOTTOM = 84;
-const BULB_HEIGHT = NECK - BULB_TOP;
+// Hourglass geometry in a 48 by 72 box. The neck sits at y = 36.
+const TOP_Y = 6;
+const NECK_Y = 36;
+const BOTTOM_Y = 66;
+const BULB_HEIGHT = NECK_Y - TOP_Y;
+
+// Smooth glass: each bulb is a curved shape that narrows to the neck.
+const GLASS =
+  "M8 6 H40 C40 18 26.5 24 26.5 36 C26.5 48 40 54 40 66 H8 C8 54 21.5 48 21.5 36 C21.5 24 8 18 8 6 Z";
+const UPPER_BULB = "M8 6 H40 C40 18 26.5 24 26.5 36 H21.5 C21.5 24 8 18 8 6 Z";
+const LOWER_BULB = "M21.5 36 H26.5 C26.5 48 40 54 40 66 H8 C8 54 21.5 48 21.5 36 Z";
 
 function split(ms: number) {
   const total = Math.max(0, Math.floor(ms / 1000));
@@ -54,77 +60,116 @@ export function EsatCountdown() {
   const minuteLeft = remaining === null ? 1 : (remaining % MINUTE_MS) / MINUTE_MS;
   const topSandHeight = BULB_HEIGHT * minuteLeft;
   const bottomSandHeight = BULB_HEIGHT * (1 - minuteLeft);
+  const streamVisible = minuteLeft > 0.02 && minuteLeft < 0.98;
 
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex items-start justify-center gap-2 sm:gap-4">
-        {units.map((unit, index) => (
-          <div key={unit.label} className="flex items-start gap-2 sm:gap-4">
-            {index > 0 && (
-              <span
-                aria-hidden="true"
-                className="font-serif text-[40px] leading-none text-azure sm:text-[56px]"
-              >
-                :
-              </span>
-            )}
-            <div className="text-center">
-              <dd
-                key={unit.value}
-                className="count-in font-serif text-[40px] leading-none tabular-nums text-azure sm:text-[56px]"
-              >
-                {unit.value === undefined ? "–" : unit.value.toString().padStart(2, "0")}
-              </dd>
-              <dt className="mt-3 text-[14px] text-slate-ink">{unit.label}</dt>
+    <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto] items-start gap-x-2 sm:gap-x-4">
+      {units.map((unit, index) => (
+        <div key={unit.label} className="contents">
+          {index > 0 && (
+            <span
+              aria-hidden="true"
+              className="font-serif text-[40px] leading-none text-azure sm:text-[56px]"
+            >
+              :
+            </span>
+          )}
+          <div className="text-center">
+            <div
+              key={unit.value}
+              className="count-in font-serif text-[40px] leading-none tabular-nums text-azure sm:text-[56px]"
+            >
+              {unit.value === undefined ? "–" : unit.value.toString().padStart(2, "0")}
             </div>
+            <div className="mt-3 text-[14px] text-slate-ink">{unit.label}</div>
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
 
       <svg
         aria-hidden="true"
-        viewBox="0 0 56 88"
-        width="56"
-        height="88"
-        className="mt-10 text-azure"
+        viewBox="0 0 48 72"
+        width="40"
+        height="60"
+        className="ml-1 mt-1 text-azure sm:ml-3 sm:h-[72px] sm:w-[48px]"
       >
         <defs>
           <clipPath id="hourglass-upper">
-            <path d={`M10 ${BULB_TOP} H46 L28 ${NECK} Z`} />
+            <path d={UPPER_BULB} />
           </clipPath>
           <clipPath id="hourglass-lower">
-            <path d={`M28 ${NECK} L10 ${BULB_BOTTOM} H46 Z`} />
+            <path d={LOWER_BULB} />
           </clipPath>
+          {/* Sand is made of fine particles, so it reads as grains rather than a solid fill. */}
+          <pattern id="sand-grain" width="3" height="3" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="0.9" fill="currentColor" />
+          </pattern>
         </defs>
-        {/* Sand left in the top bulb, which drains down towards the neck. */}
-        <rect
-          x="0"
-          y={NECK - topSandHeight}
-          width="56"
-          height={topSandHeight}
-          fill="currentColor"
-          clipPath="url(#hourglass-upper)"
-        />
+
+        {/* Sand left in the top bulb. */}
+        <g clipPath="url(#hourglass-upper)">
+          <rect
+            x="0"
+            y={NECK_Y - topSandHeight}
+            width="48"
+            height={topSandHeight}
+            fill="currentColor"
+            fillOpacity="0.12"
+          />
+          <rect
+            x="0"
+            y={NECK_Y - topSandHeight}
+            width="48"
+            height={topSandHeight}
+            fill="url(#sand-grain)"
+            fillOpacity="0.55"
+          />
+        </g>
+
         {/* Sand collected in the bottom bulb. */}
-        <rect
-          x="0"
-          y={BULB_BOTTOM - bottomSandHeight}
-          width="56"
-          height={bottomSandHeight}
-          fill="currentColor"
-          clipPath="url(#hourglass-lower)"
-        />
-        {/* Glass outline. */}
+        <g clipPath="url(#hourglass-lower)">
+          <rect
+            x="0"
+            y={BOTTOM_Y - bottomSandHeight}
+            width="48"
+            height={bottomSandHeight}
+            fill="currentColor"
+            fillOpacity="0.12"
+          />
+          <rect
+            x="0"
+            y={BOTTOM_Y - bottomSandHeight}
+            width="48"
+            height={bottomSandHeight}
+            fill="url(#sand-grain)"
+            fillOpacity="0.55"
+          />
+        </g>
+
+        {/* Grains falling through the neck while sand is draining. */}
+        {streamVisible && (
+          <line
+            x1="24"
+            y1={NECK_Y}
+            x2="24"
+            y2={BOTTOM_Y - bottomSandHeight}
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="1.5 1.5"
+            strokeOpacity="0.6"
+          />
+        )}
+
+        {/* Glass outline and frame caps. */}
         <path
-          d={`M10 ${BULB_TOP} L46 ${BULB_TOP} L28 ${NECK} L46 ${BULB_BOTTOM} L10 ${BULB_BOTTOM} L28 ${NECK} Z`}
+          d={GLASS}
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
-        {/* Frame caps top and bottom. */}
-        <rect x="6" y="0" width="44" height="3" rx="1" fill="currentColor" />
-        <rect x="6" y="85" width="44" height="3" rx="1" fill="currentColor" />
+        <rect x="4" y="0" width="40" height="3" rx="1.5" fill="currentColor" />
+        <rect x="4" y="69" width="40" height="3" rx="1.5" fill="currentColor" />
       </svg>
     </div>
   );
